@@ -297,3 +297,39 @@ button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid 
 .ficha__det { font-size: .78rem; color: var(--suave); white-space: nowrap; }
 .botao--whatsapp { background: #1f8f4d; }
 .botao--whatsapp:hover { background: #18773f; }
+
+/* ---------------- minigames ---------------- */
+.jogos-abas:has(#aba-minis) { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 420px) { .jogos-aba { font-size: .98rem; padding: 10px 4px; letter-spacing: .01em; } }
+.niveis--dois { grid-template-columns: 1fr 1fr; }
+.placar--alerta { background: var(--derrota) !important; }
+.camp-retorno--ok { font-weight: 700; }
+.camp-retorno--erro { opacity: .9; }
+.mini-lista { display: flex; flex-direction: column; gap: 8px; }
+.mini-titulo { margin: 6px 0 0; font-family: var(--f-titulo); font-weight: 800; font-size: 1.2rem; text-transform: uppercase; letter-spacing: .04em; color: var(--sobre-verde); text-align: center; }
+.mini-grupo { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.mini-chip { font-size: .85rem; padding: 5px 12px; border-radius: 999px; background: rgba(255, 255, 255, .14); }
+.mini-chip--ok { background: var(--branco); color: var(--tinta); font-weight: 600; }
+.mini-chip--faltou { background: rgba(255, 255, 255, .1); color: var(--sobre-verde); }
+
+.grade { display: grid; grid-template-columns: minmax(64px, .8fr) repeat(3, 1fr); gap: 6px; }
+.grade__canto { min-height: 10px; }
+.grade__rotulo {
+  display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px 4px;
+  font-family: var(--f-titulo); font-weight: 700; font-size: .95rem; line-height: 1.05; text-transform: uppercase; color: var(--branco);
+}
+.grade__casa {
+  position: relative; aspect-ratio: 1; border: 0; border-radius: 14px; background: var(--branco); color: var(--tinta);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px;
+  box-shadow: var(--sombra); font-size: .85rem; line-height: 1.1; text-align: center; overflow: hidden;
+}
+.grade__casa span { font-size: 1.8rem; color: var(--linha); font-weight: 300; }
+.grade__casa:not(:disabled):hover { box-shadow: var(--sombra), inset 0 0 0 2px var(--verde-vivo); }
+.grade__casa:disabled { cursor: default; }
+.grade__casa--ok { background: var(--verde-vivo); color: var(--branco); }
+.grade__casa--ok b { font-weight: 700; font-size: .92rem; }
+.grade__casa--vazia { background: var(--nevoa); color: var(--suave); }
+.grade__casa--vazia small { font-size: .72rem; }
+.grade__n { font-style: normal; font-size: .64rem; opacity: .8; }
+.modal--busca { overflow: visible; }
+.modal--busca .sugestoes { max-height: 240px; }

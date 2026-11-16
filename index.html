@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="css/estilo.css?v=202611101131">
+  <link rel="stylesheet" href="css/estilo.css?v=202611161638">
 </head>
 <body>
   <!-- ===================== TELA INICIAL ===================== -->
@@ -23,6 +23,7 @@
     <div class="jogos-abas" role="tablist" aria-label="Escolha o jogo">
       <button class="jogos-aba" id="aba-craque" role="tab" aria-selected="true" aria-controls="painel-craque">Craque secreto</button>
       <button class="jogos-aba" id="aba-campanhas" role="tab" aria-selected="false" aria-controls="painel-campanhas">Campanhas</button>
+      <button class="jogos-aba" id="aba-minis" role="tab" aria-selected="false" aria-controls="painel-minis">Minigames</button>
     </div>
 
     <section class="painel" id="painel-craque" role="tabpanel" aria-labelledby="t-modo">
@@ -91,6 +92,37 @@
       <button class="botao botao--grande" id="btn-jogar-camp">Jogar</button>
       <div class="inicio__links">
         <button class="link" id="btn-ajuda-camp-inicio">Como jogar</button>
+      </div>
+    </section>
+
+    <section class="painel" id="painel-minis" role="tabpanel" aria-labelledby="t-mini" hidden>
+      <h2 class="painel__titulo" id="t-mini">Minigame</h2>
+      <div class="opcoes-grandes" role="radiogroup" aria-labelledby="t-mini">
+        <button class="opcao mini-jogo" data-mini="escalacao" role="radio" aria-checked="true">
+          <span class="opcao__nome">Escalação da época</span>
+          <span class="opcao__texto">Um ano sorteado. Lembre o máximo de jogadores que atuaram pelo clube nele, em 2 minutos.</span>
+          <span class="opcao__extra" id="mini-status-escalacao"></span>
+        </button>
+        <button class="opcao mini-jogo" data-mini="grade" role="radio" aria-checked="false">
+          <span class="opcao__nome">Grade 3×3</span>
+          <span class="opcao__texto">Um jogador em cada casa, que cumpra a linha e a coluna. 9 palpites, sem repetir jogador.</span>
+          <span class="opcao__extra" id="mini-status-grade"></span>
+        </button>
+      </div>
+
+      <h2 class="painel__titulo" id="t-mini-modo">Modo</h2>
+      <div class="niveis niveis--dois" role="radiogroup" aria-labelledby="t-mini-modo">
+        <button class="nivel mini-modo" data-modo="dia" role="radio" aria-checked="true">
+          <span class="nivel__nome">Do dia</span><span class="nivel__ano">o mesmo para todos</span>
+        </button>
+        <button class="nivel mini-modo" data-modo="livre" role="radio" aria-checked="false">
+          <span class="nivel__nome">Livre</span><span class="nivel__ano">sorteio novo a cada partida</span>
+        </button>
+      </div>
+
+      <button class="botao botao--grande" id="btn-jogar-mini">Jogar</button>
+      <div class="inicio__links">
+        <button class="link" id="btn-ajuda-mini-inicio">Como jogar</button>
       </div>
     </section>
 
@@ -209,6 +241,99 @@
     </main>
   </div>
 
+  <!-- ===================== MINIGAME: ESCALAÇÃO DA ÉPOCA ===================== -->
+  <div class="jogo" id="tela-escalacao" hidden>
+    <header class="barra">
+      <button class="barra__voltar" data-mini-voltar aria-label="Voltar para o início">← Início</button>
+      <p class="barra__titulo"><span class="logo logo--mini">Palpite <span>Verde</span></span><span class="chip" id="esc-chip"></span></p>
+      <nav class="barra__acoes">
+        <button class="icone" data-mini-ajuda aria-label="Como jogar" title="Como jogar">?</button>
+      </nav>
+    </header>
+    <main class="palco">
+      <h2 class="camp-cabecalho"><span class="camp-cabecalho__ano" id="esc-ano"></span><span class="camp-cabecalho__comp">Quem jogou pelo clube nesse ano?</span></h2>
+      <div class="placar" aria-label="Placar">
+        <div><b id="esc-acertos">0</b><small>Acertos</small></div>
+        <div><b id="esc-tempo">2:00</b><small>Tempo</small></div>
+        <div><b id="esc-erros">0</b><small>Erros</small></div>
+      </div>
+      <form class="busca" id="form-esc" autocomplete="off">
+        <label for="esc-campo" class="sr">Jogador</label>
+        <input id="esc-campo" class="busca__campo" type="text" placeholder="Digite um jogador e aperte Enter"
+               role="combobox" aria-expanded="false" aria-controls="esc-sugestoes" aria-autocomplete="list" spellcheck="false">
+        <ul class="sugestoes" id="esc-sugestoes" role="listbox" hidden></ul>
+      </form>
+      <p class="camp-retorno" id="esc-retorno" aria-live="polite"></p>
+      <section class="fim" id="esc-fim" hidden>
+        <p class="fim__selo" id="esc-fim-selo"></p>
+        <h2 id="esc-fim-titulo"></h2>
+        <p id="esc-fim-texto"></p>
+        <div class="fim__acoes">
+          <button class="botao" data-mini-de-novo>Jogar de novo</button>
+          <button class="botao" data-mini-card>Criar card do resultado</button>
+          <button class="botao botao--contorno" data-mini-copiar>Copiar resultado</button>
+        </div>
+      </section>
+      <section class="mini-lista" id="esc-lista" aria-label="Jogadores"></section>
+      <button class="botao-fontes" data-fontes>Fontes</button>
+    </main>
+  </div>
+
+  <!-- ===================== MINIGAME: GRADE 3×3 ===================== -->
+  <div class="jogo" id="tela-grade" hidden>
+    <header class="barra">
+      <button class="barra__voltar" data-mini-voltar aria-label="Voltar para o início">← Início</button>
+      <p class="barra__titulo"><span class="logo logo--mini">Palpite <span>Verde</span></span><span class="chip" id="grade-chip"></span></p>
+      <nav class="barra__acoes">
+        <button class="icone" data-mini-ajuda aria-label="Como jogar" title="Como jogar">?</button>
+      </nav>
+    </header>
+    <main class="palco">
+      <div class="placar" aria-label="Placar">
+        <div><b id="grade-acertos">0/9</b><small>Casas</small></div>
+        <div><b id="grade-palpites">9</b><small>Palpites</small></div>
+        <div><b id="grade-erros">0</b><small>Erros</small></div>
+      </div>
+      <div class="grade" id="grade" role="grid" aria-label="Grade 3 por 3"></div>
+      <p class="camp-retorno" id="grade-retorno" aria-live="polite">Toque numa casa para escolher o jogador.</p>
+      <section class="fim" id="grade-fim" hidden>
+        <p class="fim__selo" id="grade-fim-selo"></p>
+        <h2 id="grade-fim-titulo"></h2>
+        <p id="grade-fim-texto"></p>
+        <div class="fim__acoes">
+          <button class="botao" data-mini-de-novo>Jogar de novo</button>
+          <button class="botao" data-mini-card>Criar card do resultado</button>
+          <button class="botao botao--contorno" data-mini-copiar>Copiar resultado</button>
+        </div>
+      </section>
+      <button class="botao-fontes" data-fontes>Fontes</button>
+    </main>
+  </div>
+
+  <dialog class="modal modal--busca" id="modal-grade">
+    <button class="modal__fechar" data-fechar aria-label="Fechar">×</button>
+    <h2 id="grade-casa-titulo">Escolha um jogador</h2>
+    <p class="sub" id="grade-casa-sub"></p>
+    <form class="busca" id="form-grade" autocomplete="off">
+      <label for="grade-campo" class="sr">Jogador</label>
+      <input id="grade-campo" class="busca__campo" type="text" placeholder="Digite o nome de um jogador"
+             role="combobox" aria-expanded="false" aria-controls="grade-sugestoes" aria-autocomplete="list" spellcheck="false">
+      <ul class="sugestoes" id="grade-sugestoes" role="listbox" hidden></ul>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="modal-ajuda-mini">
+    <button class="modal__fechar" data-fechar aria-label="Fechar">×</button>
+    <h2>Minigames</h2>
+    <h3>Escalação da época</h3>
+    <p>Aparece um ano. Em 2 minutos, digite o máximo de jogadores que atuaram pelo Palmeiras naquele ano. Errar não tira pontos, mas conta no placar de erros. No fim aparecem os principais jogadores que faltaram.</p>
+    <p class="sub">A base guarda a primeira e a última temporada de cada jogador no clube. Quem teve mais de uma passagem é aceito em qualquer ano entre elas, mas só entra na lista do fim quem jogou com frequência.</p>
+    <h3>Grade 3×3</h3>
+    <p>Cada casa cruza uma linha com uma coluna (por exemplo, “Atacante” e “100+ jogos”). Toque na casa e escolha um jogador que cumpra as duas condições. São 9 palpites, certos ou errados, e cada jogador só pode ser usado uma vez.</p>
+    <p class="sub">No fim, cada casa mostra quantos jogadores da base serviam ali. “Jogou nos anos 2000” vale para quem esteve no clube em algum ano daquela década.</p>
+    <p>No modo <b>Do dia</b>, o ano e a grade são os mesmos para todo mundo e trocam à meia-noite. No modo <b>Livre</b>, cada partida tem um sorteio novo.</p>
+  </dialog>
+
   <!-- ===================== MODAIS ===================== -->
   <dialog class="modal modal--fontes" id="modal-fontes">
     <button class="modal__fechar" data-fechar aria-label="Fechar">×</button>
@@ -297,9 +422,10 @@
 
   <div class="aviso" id="aviso" role="status" hidden></div>
 
-  <script src="js/jogadores.js?v=202611101131"></script>
-  <script src="js/jogo.js?v=202611101131"></script>
-  <script src="js/campanhas.js?v=202611101131"></script>
-  <script src="js/campanhas-jogo.js?v=202611101131"></script>
+  <script src="js/jogadores.js?v=202611161638"></script>
+  <script src="js/jogo.js?v=202611161638"></script>
+  <script src="js/campanhas.js?v=202611161638"></script>
+  <script src="js/campanhas-jogo.js?v=202611161638"></script>
+  <script src="js/minijogos.js?v=202611161638"></script>
 </body>
 </html>

@@ -46,17 +46,25 @@
   let jogo = null; // { comp, ano, modo, jogos, revelados:Set, chances, usadas, erros:[], fim, novos:Set }
 
   // ---------------- tela inicial: abas e painel ----------------
+  // abas da tela inicial: Craque secreto, Campanhas e Minigames (js/minijogos.js)
+  const LEMAS = {
+    craque: "Descubra o craque secreto em até 10 palpites.",
+    campanhas: `Lembre quem o ${CLUBE} enfrentou em cada campanha.`,
+    minis: `Dois desafios rápidos com os jogadores do ${CLUBE}.`
+  };
   function mostrarAba(qual) {
-    const camp = qual === "campanhas";
-    $("aba-craque").setAttribute("aria-selected", !camp);
-    $("aba-campanhas").setAttribute("aria-selected", camp);
-    $("painel-craque").hidden = camp;
-    $("painel-campanhas").hidden = !camp;
-    $("lema").textContent = camp ? `Lembre quem o ${CLUBE} enfrentou em cada campanha.`
-      : "Descubra o craque secreto em até 10 palpites.";
+    if (!LEMAS[qual] || !$("aba-" + qual)) qual = "craque";
+    for (const k of Object.keys(LEMAS)) {
+      if (!$("aba-" + k)) continue;
+      $("aba-" + k).setAttribute("aria-selected", k === qual);
+      $("painel-" + k).hidden = k !== qual;
+    }
+    $("lema").textContent = LEMAS[qual];
     armazenamento.gravar("pv:aba", qual);
-    if (camp) renderPainel();
+    if (qual === "campanhas") renderPainel();
+    if (qual === "minis") window.Minijogos?.renderPainel();
   }
+  window.mostrarAba = mostrarAba;
 
   function renderPainel() {
     document.querySelectorAll(".camp-comp").forEach(b => b.setAttribute("aria-checked", b.dataset.comp === escolha.comp));
@@ -505,6 +513,7 @@
   // ---------------- eventos ----------------
   $("aba-craque").addEventListener("click", () => mostrarAba("craque"));
   $("aba-campanhas").addEventListener("click", () => mostrarAba("campanhas"));
+  if ($("aba-minis")) $("aba-minis").addEventListener("click", () => mostrarAba("minis"));
   document.querySelectorAll(".camp-comp").forEach(b => b.addEventListener("click", () => { escolha.comp = b.dataset.comp; renderPainel(); }));
   document.querySelectorAll(".camp-modo").forEach(b => b.addEventListener("click", () => { escolha.modo = b.dataset.modo; renderPainel(); }));
   $("btn-jogar-camp").addEventListener("click", comecar);
@@ -528,7 +537,7 @@
     else if (e.key === "Escape") fecharSugestoes();
   });
   // a tela do outro jogo também volta para cá com o botão Início dela
-  $("btn-inicio").addEventListener("click", () => { if (armazenamento.ler("pv:aba", "craque") === "campanhas") mostrarAba("campanhas"); });
+  $("btn-inicio").addEventListener("click", () => { const aba = armazenamento.ler("pv:aba", "craque"); if (aba !== "craque") mostrarAba(aba); });
 
-  if (armazenamento.ler("pv:aba", "craque") === "campanhas") mostrarAba("campanhas");
+  { const aba = armazenamento.ler("pv:aba", "craque"); if (aba !== "craque") mostrarAba(aba); }
 })();

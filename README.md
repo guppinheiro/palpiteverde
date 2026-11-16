@@ -37,6 +37,13 @@ Na tela inicial, a aba **Campanhas** abre o segundo jogo: escolha a **Libertador
 
 Os dados estão em `js/campanhas.js`, gerado por `tools/importar_campanhas.py` a partir de dois conjuntos do Kaggle: [ernestonlm/conmebol-libertadores-results-from-2011-to-2022](https://www.kaggle.com/datasets/ernestonlm/conmebol-libertadores-results-from-2011-to-2022) (CC0) e [ricardomattos05/jogos-do-campeonato-brasileiro](https://www.kaggle.com/datasets/ricardomattos05/jogos-do-campeonato-brasileiro) (CC BY 4.0). As edições que faltam no Kaggle vêm da [RSSSF](https://www.rsssf.org) (crédito à RSSSF e aos autores): `tools/baixar_rsssf.sh` baixa as páginas e `tools/importar_rsssf.py` extrai os jogos do Palmeiras; depois, `tools/importar_campanhas.py ... --rsssf arquivo.json` junta tudo. As campanhas de 2025, que ainda não estão na RSSSF, ficam em `tools/campanhas_extras.json` (fonte: artigo "2025 SE Palmeiras season" da Wikipédia em inglês). Cobertura: Libertadores 1994–2025 (só a partir do formato com mata-mata, de 1988) e Copa do Brasil 1992–2025, nas edições disputadas pelo Palmeiras. Alguns jogos antigos não têm data na fonte. O importador remove jogos duplicados, unifica nomes de clubes, corrige a fase dos jogos de ida e marca decisões por pênaltis (que a fonte não traz). Na Copa do Brasil, a numeração das fases antes das oitavas é corrigida nos anos em que a fonte está deslocada (2014 e 2015).
 
+## Minigames
+
+A terceira aba da tela inicial tem dois minijogos, nos dois sites (código em `js/minijogos.js`), cada um com modo **Do dia** (o mesmo para todos, #1 = 16/11/2026) e **Livre**. Os dois têm card do resultado com WhatsApp.
+
+- **Escalação da época**: um ano sorteado e 2 minutos para digitar o máximo de jogadores que atuaram pelo clube naquele ano. Vale quem tem o ano entre a estreia e o último jogo. Como a base não guarda as passagens separadas, a lista de "quem faltou" no fim só traz quem jogou com frequência no período (média de 8+ jogos por temporada). Entram os anos com pelo menos 15 desses jogadores.
+- **Grade 3×3**: cada casa cruza uma linha com uma coluna (posição, década em que jogou, onde nasceu, número de jogos ou gols, elenco atual, década de nascimento). São 9 palpites e cada jogador vale uma vez. A grade é sorteada de modo que cada casa tenha ao menos 3 respostas entre os jogadores de 1970 em diante; no fim, cada casa mostra quantas respostas existiam e um exemplo.
+
 ## Modos
 
 - **Desafio do dia**: o mesmo jogador para todos, trocado à meia-noite de Brasília. O desafio #1 foi em 9/11/2026. Há um desafio diário para cada nível.
