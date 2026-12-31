@@ -64,7 +64,7 @@ O critério usa o ano do último jogo (`ultimo`); quem ainda está no elenco (`u
 
 ## Preferência por jogadores recentes
 
-O sorteio (do Desafio do dia e do Treino ∞) é ponderado por **época** e por **história no clube**. Jogadores com menos de 10 jogos valem como palpite, mas não são sorteados.
+O sorteio (do Desafio do dia e do Treino ∞) é ponderado por **época** e por **história no clube**. Jogadores com menos de 10 jogos, ou sem local de nascimento na base, valem como palpite, mas não são sorteados.
 
 Época (tempo desde o último jogo pelo clube):
 
@@ -122,6 +122,10 @@ Regras da importação:
 - se a ficha não informar o local de nascimento, o jogo mostra "?" nesse campo.
 
 Limites: só entram jogadores que têm artigo na Wikipédia, e os números são os das fichas, que podem estar desatualizados.
+
+### Almanaque do Verdazzo (Palmeiras)
+
+`python3 tools/importar_verdazzo.py` completa a base com quem está no [Almanaque do Verdazzo](https://www.verdazzo.com.br/almanaque/) e não está na Wikipédia. Rode depois do importador acima; ele também grava os nomes em `tools/jogadores_extras.json`, com a ficha de origem de cada um.
 
 ### Corrigir um jogador
 
