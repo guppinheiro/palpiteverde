@@ -100,7 +100,7 @@
   for (const [nivel, cfg] of Object.entries(NIVEIS)) {
     POOL[nivel] = JOGADORES.filter(j => (j.ultimo ?? ANO_ATUAL) >= cfg.desde)
       .sort((a, b) => a.nome.localeCompare(b.nome, "pt"));
-    SORTEAVEIS[nivel] = POOL[nivel].filter(j => j.jogos >= JOGOS_MIN_SORTEIO);
+    SORTEAVEIS[nivel] = POOL[nivel].filter(j => j.jogos >= JOGOS_MIN_SORTEIO && j.nasc); // sem local de nascimento a ficha fica pobre: vale como palpite, não é sorteado
   }
 
   // Peso no sorteio = época × história no clube.
